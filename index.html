@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LKM. 01 Detektif Kesehatan Lingkungan</title>
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e4f3fb;--paper:#fff;--ink:#1d3a30;--soft:#4f6b61;--teal:#237a5e;--lime:#8cc63f;--lime2:#d7efb8;--sky:#d4eaf7;--ans:#fbf5c6;--line:#bcd9cc;--bad:#d93b3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Itim,Nunito,sans-serif;font-weight:400;line-height:1.1;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(180deg,#9fd6f2,#e4f3fb);padding:26px 0 8px;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,48px);color:var(--teal)}
+.hero p{margin:4px 0 0;font-family:Itim;color:var(--soft);font-size:17px}
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:8px;padding-block:6px;flex-wrap:wrap}
+.bar nav{display:flex;gap:4px;flex-wrap:wrap;flex:1 1 auto}
+.bar nav a{font-family:Itim;text-decoration:none;color:var(--teal);background:var(--lime2);border-radius:999px;padding:3px 12px;font-size:15px;border:2px solid transparent}
+.bar nav a.done{border-color:var(--teal);background:var(--lime)}
+.prog{flex:0 0 120px;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+.bar small{font-weight:800;color:var(--soft)}
+@media(max-width:600px){.bar nav a{font-size:13px;padding:2px 9px}.prog{flex:1 1 80px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <h1>LKM. 01 Detektif Kesehatan Lingkungan</h1>
+    <p>Subbab 1 – Detektif Kesehatan Lingkungan · ECO-EXPLORE IPA Kelas IX</p>
+  </div>
+</header>
+<div class="bar"><div class="wrap">
+  <nav id="nav"><a href="#reading">1. Reading</a><a href="#connecting">2. Connecting</a><a href="#observing">3. Observing</a><a href="#discussing">4. Discussing</a><a href="#evaluating">5. Evaluating</a></nav>
+  <div class="prog" aria-hidden="true"><i id="progBar"></i></div><small id="progTxt">0%</small>
+</div></div>
+
+<style>
+main section{background:var(--paper);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 2px 0 var(--line);scroll-margin-top:56px}
+.sh{display:inline-block;font-family:Itim;font-size:clamp(24px,5vw,32px);color:var(--teal);background:var(--sky);border-left:10px solid var(--teal);border-radius:8px;padding:2px 16px;letter-spacing:.06em}
+.act{background:var(--lime);color:#1b3a12;border-radius:10px;padding:8px 14px;margin:12px 0;font-family:Itim;font-size:17px}
+.note{background:var(--sky);border-radius:12px;padding:10px 14px;margin:10px 0}
+.note b{font-family:Itim;font-weight:400;color:var(--teal);font-size:17px}
+.note ol,.note ul{margin:4px 0;padding-left:20px}
+.stim{background:#fff;border:2px dashed var(--teal);border-radius:12px;padding:12px 16px;margin:10px 0}
+.tt{font-family:Itim;font-size:18px;color:var(--teal);margin:16px 0 6px}
+label.q{display:block;font-weight:800;margin:12px 0 4px}
+input[type=text],input[type=date],textarea,select{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--ans);border:2px solid #e6dc93;border-radius:10px;padding:8px 10px}
+textarea{min-height:76px;resize:vertical;display:block}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--teal);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 14px}
+/* tables */
+.tb{width:100%;border-collapse:collapse;margin:4px 0}
+.tb th{background:var(--teal);color:#fff;font-family:Itim;font-weight:400;font-size:16px;padding:8px;text-align:left}
+.tb th.l{background:var(--lime);color:#1b3a12}
+.tb td{border:1px solid var(--line);padding:6px;vertical-align:top}
+.tb td.k{font-weight:800;color:var(--teal);width:20%}
+.tb td.g{background:#eef1f0;color:var(--soft);font-size:15px;width:32%}
+.tb td.c{text-align:center}
+.tb textarea{min-height:64px}
+.syn td{font-family:Itim;font-size:17px;text-align:center;padding:8px}
+.syn td:first-child{background:var(--lime2)}
+.syn td:last-child{background:var(--teal);color:#fff}
+@media(max-width:600px){
+ .tb.stack thead{display:none}
+ .tb.stack tr{display:grid;border:2px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+ .tb.stack td{border:0;width:auto!important;padding:6px 10px}
+ .tb.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:800;color:var(--soft)}
+ .tb.stack td.k{background:var(--sky)}
+ .tb.stack td.k::before{display:none}
+}
+</style>
+<main class="wrap">
+
+<section id="identitas">
+  <div class="grid2">
+    <div><label class="q" for="nama">Nama</label><input type="text" id="nama" data-q="Nama"></div>
+    <div><label class="q" for="kelas">Kelas</label><input type="text" id="kelas" data-q="Kelas"></div>
+    <div><label class="q" for="kelompok">Kelompok</label><input type="text" id="kelompok" data-q="Kelompok"></div>
+    <div><label class="q" for="tanggal">Tanggal</label><input type="date" id="tanggal" data-q="Tanggal"></div>
+  </div>
+  <div class="note"><b>Tujuan Kegiatan</b><br>Menganalisis hubungan kualitas lingkungan dengan kesehatan serta merancang perbaikan berdasarkan hasil audit.</div>
+  <div class="note"><b>Petunjuk Umum</b><ol>
+    <li>Kerjakan sintaks 1 sampai 5 secara berurutan.</li>
+    <li>Gunakan hasil setiap sintaks pada tahap berikutnya.</li>
+    <li>Kolom abu-abu memuat pertanyaan penuntun; isi kolom jawaban (kuning) dengan hasil kelompok.</li>
+    <li>Cantumkan sumber data, bedakan pengamatan dan dugaan, serta ikuti petunjuk keselamatan.</li>
+    <li>Jawaban tersimpan otomatis di perangkat ini. Setelah selesai, tekan <b style="font-size:inherit">Unduh hasil</b> di bagian paling bawah.</li>
+  </ol></div>
+  <table class="tb syn">
+    <thead><tr><th>Sintaks</th><th class="l">Hasil yang dikumpulkan</th></tr></thead>
+    <tbody><tr><td>1. Reading</td><td>Tabel 1.1</td></tr><tr><td>2. Connecting</td><td>Tabel 2.1</td></tr><tr><td>3. Observing</td><td>Tabel 3.1 dan analisis</td></tr><tr><td>4. Discussing</td><td>Tabel 4.1 dan komentar</td></tr><tr><td>5. Evaluating</td><td>Tabel 5.1, 5.2 dan revisi</td></tr></tbody>
+  </table>
+</section>
+
+<section id="reading">
+  <h2 class="sh">READING</h2>
+  <div class="act">Aktivitas 1: Mengidentifikasi masalah. Tujuan: menemukan informasi dan pertanyaan penyelidikan.</div>
+  <div class="stim">Sekolah memiliki halaman dengan genangan, saluran air berisi sampah, serta tempat sampah tanpa penutup. Ruang kelas tampak bersih, tetapi toilet kurang terawat. Kelompok perlu mencari bukti sebelum memilih prioritas perbaikan.</div>
+  <div class="note"><b>Langkah kerja</b><br>Baca stimulus, tandai informasi penting, lalu isi Tabel 1.1.</div>
+  <h3 class="tt">Tabel 1.1 Analisis stimulus</h3>
+  <table class="tb stack">
+    <thead><tr><th>Komponen</th><th>Pertanyaan Penuntun</th><th>Hasil analisis</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Masalah</td><td class="g" data-l="Pertanyaan penuntun">Apa kondisi yang perlu diperbaiki?</td><td data-l="Hasil analisis"><textarea id="t11a" data-q="Tabel 1.1 – Masalah"></textarea></td></tr>
+      <tr><td class="k">Penyebab</td><td class="g" data-l="Pertanyaan penuntun">Aktivitas apa yang mungkin memicu masalah?</td><td data-l="Hasil analisis"><textarea id="t11b" data-q="Tabel 1.1 – Penyebab"></textarea></td></tr>
+      <tr><td class="k">Bukti</td><td class="g" data-l="Pertanyaan penuntun">Data apa yang belum tersedia?</td><td data-l="Hasil analisis"><textarea id="t11c" data-q="Tabel 1.1 – Bukti"></textarea></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="connecting">
+  <h2 class="sh">CONNECTING</h2>
+  <div class="act">Aktivitas 2: Menghubungkan fenomena dengan konsep IPA. Tujuan: menyusun penjelasan ilmiah awal.</div>
+  <div class="note"><b>Langkah kerja</b><br>Gunakan Tabel 1.1, baca kembali materi, kemudian isi Tabel 2.1. Rumuskan dugaan atau prediksi yang dapat diperiksa.</div>
+  <h3 class="tt">Tabel 2.1</h3>
+  <table class="tb stack">
+    <thead><tr><th>Fenomena</th><th>Pertanyaan Penuntun</th><th>Hasil analisis</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Genangan</td><td class="g" data-l="Pertanyaan penuntun">Bagaimana hubungan air dan habitat nyamuk?</td><td data-l="Hasil analisis"><textarea id="t21a" data-q="Tabel 2.1 – Genangan"></textarea></td></tr>
+      <tr><td class="k">Sampah</td><td class="g" data-l="Pertanyaan penuntun">Bagaimana sampah menghambat aliran air?</td><td data-l="Hasil analisis"><textarea id="t21b" data-q="Tabel 2.1 – Sampah"></textarea></td></tr>
+      <tr><td class="k">Sanitasi</td><td class="g" data-l="Pertanyaan penuntun">Bagaimana kontak dengan sumber pencemar dapat terjadi?</td><td data-l="Hasil analisis"><textarea id="t21c" data-q="Tabel 2.1 – Sanitasi"></textarea></td></tr>
+    </tbody>
+  </table>
+  <label class="q" for="pred">Prediksi kelompok dan alasannya</label>
+  <textarea id="pred" data-q="Prediksi kelompok dan alasannya"></textarea>
+</section>
+
+<style>
+.obs td{text-align:center}
+.obs td.k,.obs td.ev{text-align:left}
+.obs select{padding:6px 4px;text-align:center}
+.obs td.avg{font-family:Itim;font-size:20px;color:var(--teal);vertical-align:middle}
+.obs textarea{min-height:56px;text-align:left}
+@media(max-width:600px){.obs.stack tr{grid-template-columns:repeat(4,minmax(0,1fr))}.obs.stack td.k,.obs.stack td.ev{grid-column:1/-1}.obs.stack td.avg{grid-column:1/-1;text-align:left}}
+.legend{font-size:14px;color:var(--soft);margin:4px 0}
+</style>
+<section id="observing">
+  <h2 class="sh">OBSERVING</h2>
+  <div class="act">Aktivitas 3: Mengumpulkan bukti. Tujuan: memperoleh data yang relevan untuk menguji prediksi.</div>
+  <div class="note"><b>Alat dan Bahan</b><br>Lembar pengamatan, alat tulis, kalkulator, kamera opsional.</div>
+  <div class="note"><b>Langkah kerja</b><ol>
+    <li>Tentukan lokasi audit: kelas, kantin, halaman, toilet dan drainase.</li>
+    <li>Amati dari jarak aman; jangan menyentuh limbah atau membuka saluran.</li>
+    <li>Beri skor 1 jika buruk, 2 jika cukup, 3 jika baik; gunakan N/A untuk indikator yang tidak relevan.</li>
+    <li>Catat bukti konkret dan hitung rata-rata indikator yang relevan per lokasi.</li>
+  </ol></div>
+  <h3 class="tt">Tabel 3.1 Hasil Pengamatan</h3>
+  <p class="legend">Skor: 1 = buruk · 2 = cukup · 3 = baik · N/A = tidak relevan. Rata-rata dihitung otomatis dari indikator yang relevan.</p>
+  <table class="tb stack obs" id="obs">
+    <thead><tr><th>Lokasi</th><th>Kebersihan</th><th>Sampah</th><th>Drainase</th><th>Sanitasi</th><th>Rata-rata</th><th>Bukti konkret</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <label class="q" for="sumber">Sumber data / waktu pengamatan</label>
+  <input type="text" id="sumber" data-q="Sumber data / waktu pengamatan">
+</section>
+
+<style>
+.disc td{width:auto}
+.ch textarea{min-height:56px}
+</style>
+<section id="discussing">
+  <h2 class="sh">DISCUSSING</h2>
+  <div class="act">Aktivitas 4: Menganalisis bukti dan merancang solusi. Tujuan: menyusun argumentasi yang konsisten dengan data.</div>
+  <div class="note"><b>Langkah kerja</b><br>Gunakan Tabel 3.1 untuk menjawab pertanyaan, bandingkan alternatif, lalu catat masukan teman.</div>
+  <label class="q" for="d1">1. Lokasi mana yang memiliki skor terendah? Sertakan bukti.</label>
+  <p class="legend" id="lowest"></p>
+  <textarea id="d1" data-q="1. Lokasi dengan skor terendah dan buktinya"></textarea>
+  <label class="q" for="d2">2. Apa keterbatasan audit visual untuk menilai risiko kesehatan?</label>
+  <textarea id="d2" data-q="2. Keterbatasan audit visual"></textarea>
+  <h3 class="tt">Tabel 4.1 Perbandingan alternatif solusi</h3>
+  <table class="tb stack">
+    <thead><tr><th>Solusi</th><th>Lingkungan</th><th>Sosial</th><th>Ekonomi</th></tr></thead>
+    <tbody id="t41"></tbody>
+  </table>
+  <label class="q" for="prior">Solusi prioritas dan alasan berbasis bukti</label>
+  <textarea id="prior" data-q="Solusi prioritas dan alasan berbasis bukti" style="min-height:110px"></textarea>
+  <h3 class="tt">Catatan diskusi kelompok</h3>
+  <table class="tb stack ch">
+    <thead><tr><th>Masukan teman</th><th>Tanggapan / perubahan</th></tr></thead>
+    <tbody id="cat"></tbody>
+  </table>
+</section>
+
+<style>
+.yn{display:flex;gap:4px;justify-content:center}
+.yn label{display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--line);border-radius:10px;font-weight:800;cursor:pointer;background:#fff}
+.yn input{position:absolute;opacity:0;pointer-events:none}
+.yn label:has(input:checked){background:var(--teal);color:#fff;border-color:var(--teal)}
+.yn label:has(input:focus-visible){outline:3px solid var(--lime);outline-offset:1px}
+.check{list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.check li{border-radius:999px;padding:2px 12px;font-size:14px;font-weight:700;background:#f2e3e3;color:#8a2626}
+.check li.ok{background:var(--lime2);color:#1b5a2a}
+.check li.ok::before{content:"✓ "}
+</style>
+<section id="evaluating">
+  <h2 class="sh">EVALUATING</h2>
+  <div class="act">Aktivitas 5: Menilai dan memperbaiki rancangan. Tujuan: menguji kelayakan solusi serta menyusun tindakan yang dapat dipantau.</div>
+  <div class="note"><b>Langkah kerja</b><br>Beri kode Y (ya), S (sebagian), B (belum). Untuk setiap S atau B, tulis kekurangan dan rencana perbaikan. Revisi solusi pada Tabel 4.1.</div>
+  <h3 class="tt">Tabel 5.1 Penilaian mandiri</h3>
+  <table class="tb stack">
+    <thead><tr><th>Aspek</th><th>Pertanyaan reflektif</th><th>Y/S/B</th></tr></thead>
+    <tbody id="t51"></tbody>
+  </table>
+  <h3 class="tt">Tabel 5.2 Rencana perbaikan</h3>
+  <table class="tb stack ch">
+    <thead><tr><th>Kekurangan</th><th>Rencana Perbaikan</th></tr></thead>
+    <tbody id="t52"></tbody>
+  </table>
+  <label class="q" for="revisi">Solusi setelah revisi, waktu dan indikator keberhasilan</label>
+  <textarea id="revisi" data-q="Solusi setelah revisi, waktu dan indikator keberhasilan" style="min-height:110px"></textarea>
+  <div class="note"><b>Produk akhir</b><br>Peta kondisi lingkungan dan rencana perbaikan prioritas.</div>
+  <p class="q">Periksa kelengkapan</p>
+  <ul class="check" id="check"></ul>
+</section>
+
+<style>
+.actions{background:var(--teal);color:#fff;border-radius:18px;padding:18px;margin:14px 0 30px}
+.actions h2{font-size:26px}
+.actions p{margin:6px 0 12px;opacity:.92}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:0;font:inherit;font-weight:800;cursor:pointer;background:var(--lime);color:#1b3a12}
+.btn.ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7)}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#msg{min-height:1.4em;margin-top:8px;font-weight:700}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:20}
+.dlg[hidden]{display:none}
+.dlg>div{background:#fff;color:var(--ink);border-radius:16px;padding:20px;max-width:380px}
+@media print{.bar,.actions,.dlg{display:none!important}body{background:#fff}main section{box-shadow:none;border:1px solid #999;break-inside:avoid-page}.hero{background:#fff}input,textarea,select{background:#fff!important;border:1px solid #999!important}}
+</style>
+<section class="actions" aria-labelledby="actH">
+  <h2 id="actH">Selesai? Unduh hasilmu</h2>
+  <p>Unduh jawaban langsung sebagai PDF atau Word (.docx). Jika unduhan otomatis tidak muncul, gunakan tautan cadangan setelah menekan tombol. Jika LKM terbuka dalam pratinjau atau bingkai yang membatasi unduhan, buka file HTML langsung di browser (Chrome/Edge).</p>
+  <div class="btns">
+    <button class="btn" type="button" id="dlDoc">Unduh hasil Word (.docx)</button>
+    <button class="btn ghost" type="button" id="dlPdf">Unduh hasil PDF</button>
+    <button class="btn ghost" type="button" id="reset">Kosongkan jawaban</button>
+  </div>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <div class="btns"><a id="link_docx" class="btn ghost" hidden>Unduh Word</a><a id="link_pdf" class="btn ghost" hidden>Unduh PDF</a></div>
+  <style>#link_docx[hidden],#link_pdf[hidden]{display:none!important} #link_docx,#link_pdf{text-decoration:underline;overflow-wrap:anywhere}</style>
+</section>
+</main>
+<div class="dlg" id="dlg" hidden><div><b>Kosongkan semua jawaban?</b><p>Semua isian LKM ini akan dihapus dari perangkat ini.</p><div class="btns"><button class="btn" type="button" id="yes" style="background:var(--bad);color:#fff">Ya, kosongkan</button><button class="btn" type="button" id="no" style="background:var(--line)">Batal</button></div></div></div>
+
+<script>
+{
+const KEY='lkm01-detektif-kesehatan-lingkungan';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const LOK=['Kelas','Kantin','Halaman','Toilet','Drainase'];
+const IND=['Kebersihan','Sampah','Drainase','Sanitasi'];
+const SOL=['Pemilahan Sampah','Perawatan Drainase','Perbaikan Sanitasi'];
+const DIM=['Lingkungan','Sosial','Ekonomi'];
+const ASP=[['Bukti','Apakah data mendukung kesimpulan?'],['Konsep','Apakah penjelasan sesuai konsep IPA?'],['ESD','Apakah solusi mempertimbangkan tiga dimensi?'],['Kelayakan','Apakah solusi aman, realistis dan terjangkau?'],['Pemantauan','Apakah indikator keberhasilan dapat diukur?']];
+
+$('obs').tBodies[0].innerHTML=LOK.map((l,i)=>`<tr><td class="k">${l}</td>${IND.map((d,j)=>`<td data-l="${d}"><select id="s${i}_${j}" data-q="Tabel 3.1 – ${l} – ${d}" aria-label="${l}, ${d}"><option value=""></option><option>1</option><option>2</option><option>3</option><option>N/A</option></select></td>`).join('')}<td class="avg" data-l="Rata-rata" id="avg${i}">–</td><td class="ev" data-l="Bukti konkret"><textarea id="ev${i}" data-q="Tabel 3.1 – ${l} – bukti konkret" aria-label="Bukti konkret ${l}"></textarea></td></tr>`).join('');
+$('t41').innerHTML=SOL.map((s,i)=>`<tr><td class="k">${s}</td>${DIM.map((d,j)=>`<td data-l="${d}"><textarea id="t41_${i}_${j}" data-q="Tabel 4.1 – ${s} – ${d}" aria-label="${s}, ${d}"></textarea></td>`).join('')}</tr>`).join('');
+$('cat').innerHTML=[0,1,2].map(i=>`<tr><td data-l="Masukan teman"><textarea id="m${i}" data-q="Catatan diskusi ${i+1} – masukan teman" aria-label="Masukan teman ${i+1}"></textarea></td><td data-l="Tanggapan / perubahan"><textarea id="r${i}" data-q="Catatan diskusi ${i+1} – tanggapan" aria-label="Tanggapan ${i+1}"></textarea></td></tr>`).join('');
+$('t51').innerHTML=ASP.map((a,i)=>`<tr><td class="k">${a[0]}</td><td class="g" data-l="Pertanyaan reflektif">${a[1]}</td><td class="c" data-l="Y/S/B"><div class="yn" role="radiogroup" aria-label="${a[0]}">${['Y','S','B'].map(v=>`<label><input type="radio" name="p${i}" value="${v}" data-q="Tabel 5.1 – ${a[0]}">${v}</label>`).join('')}</div></td></tr>`).join('');
+$('t52').innerHTML=[0,1,2].map(i=>`<tr><td data-l="Kekurangan"><textarea id="k${i}" data-q="Tabel 5.2 – kekurangan ${i+1}" aria-label="Kekurangan ${i+1}"></textarea></td><td data-l="Rencana perbaikan"><textarea id="rp${i}" data-q="Tabel 5.2 – rencana ${i+1}" aria-label="Rencana perbaikan ${i+1}"></textarea></td></tr>`).join('');
+
+const fields=()=>[...document.querySelectorAll('[data-q]')];
+const val=id=>($(id)?.value||'').trim();
+function avg(i){const n=IND.map((_,j)=>val(`s${i}_${j}`)).filter(v=>/^[123]$/.test(v)).map(Number);return n.length?(n.reduce((a,b)=>a+b,0)/n.length):null}
+const fx=x=>x==null?'–':x.toFixed(2).replace('.',',');
+const filled=ids=>ids.every(id=>val(id));
+const any=ids=>ids.some(id=>val(id));
+const radio=n=>document.querySelector(`input[name="${n}"]:checked`)?.value||'';
+
+function update(){
+  const avgs=LOK.map((_,i)=>avg(i));
+  avgs.forEach((a,i)=>$('avg'+i).textContent=fx(a));
+  const got=avgs.map((a,i)=>[a,LOK[i]]).filter(x=>x[0]!=null);
+  if(got.length){const m=Math.min(...got.map(x=>x[0]));$('lowest').textContent='Dari Tabel 3.1, rata-rata terendah: '+got.filter(x=>x[0]===m).map(x=>x[1]).join(', ')+' ('+fx(m)+').'}else $('lowest').textContent='';
+  const sObs=LOK.some((_,i)=>IND.some((_,j)=>val(`s${i}_${j}`)));
+  const C=[
+    ['Tabel 1.1',filled(['t11a','t11b','t11c'])],
+    ['Tabel 2.1',filled(['t21a','t21b','t21c','pred'])],
+    ['Tabel 3.1',LOK.every((_,i)=>IND.every((_,j)=>val(`s${i}_${j}`)))&&!!val('sumber')],
+    ['Tabel 4.1',SOL.every((_,i)=>DIM.every((_,j)=>val(`t41_${i}_${j}`)))&&!!val('prior')&&filled(['d1','d2'])],
+    ['Catatan diskusi',any(['m0','m1','m2'])],
+    ['Tabel 5.1',ASP.every((_,i)=>radio('p'+i))],
+    ['Tabel 5.2',any(['k0','k1','k2'])||ASP.every((_,i)=>radio('p'+i)==='Y')],
+    ['Solusi revisi',!!val('revisi')]
+  ];
+  $('check').innerHTML=C.map(c=>`<li class="${c[1]?'ok':''}">${c[0]}</li>`).join('');
+  const id=filled(['nama','kelas','kelompok']);
+  const p=Math.round((C.filter(c=>c[1]).length+(id?1:0))/(C.length+1)*100);
+  $('progBar').style.width=p+'%';$('progTxt').textContent=p+'%';
+  const done=[C[0][1],C[1][1],C[2][1],C[3][1]&&C[4][1],C[5][1]&&C[6][1]&&C[7][1]];
+  [...$('nav').children].forEach((a,i)=>a.classList.toggle('done',done[i]));
+}
+function save(){
+  const d={};fields().forEach(f=>{if(f.type==='radio'){if(f.checked)d[f.name]=f.value}else d[f.id]=f.value});
+  try{localStorage.setItem(KEY,JSON.stringify(d))}catch(_){}
+  update();
+}
+let d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(_){}
+fields().forEach(f=>{if(f.type==='radio')f.checked=d[f.name]===f.value;else if(d[f.id]!=null)f.value=d[f.id]});
+update();
+document.addEventListener('input',e=>{if(e.target.matches('[data-q]'))save()});
+document.addEventListener('change',e=>{if(e.target.matches('[data-q]'))save()});
+
+/* ---------- export ---------- */
+const nl=s=>esc(s).replace(/\n/g,'<br>');
+const A=id=>nl(val(id))||'&nbsp;';
+function buildDoc(){
+  const row3=(k,g,id)=>`<tr><td class="k">${k}</td><td class="g">${g}</td><td>${A(id)}</td></tr>`;
+  const t31=LOK.map((l,i)=>`<tr><td class="k">${l}</td>${IND.map((_,j)=>`<td class="c">${esc(val(`s${i}_${j}`))||'&nbsp;'}</td>`).join('')}<td class="c"><b>${fx(avg(i))}</b></td><td>${A('ev'+i)}</td></tr>`).join('');
+  const t41=SOL.map((s,i)=>`<tr><td class="k">${s}</td>${DIM.map((_,j)=>`<td>${A(`t41_${i}_${j}`)}</td>`).join('')}</tr>`).join('');
+  const cat=[0,1,2].map(i=>`<tr><td>${A('m'+i)}</td><td>${A('r'+i)}</td></tr>`).join('');
+  const t51=ASP.map((a,i)=>`<tr><td class="k">${a[0]}</td><td class="g">${a[1]}</td><td class="c"><b>${radio('p'+i)||'&nbsp;'}</b></td></tr>`).join('');
+  const t52=[0,1,2].map(i=>`<tr><td>${A('k'+i)}</td><td>${A('rp'+i)}</td></tr>`).join('');
+  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>LKM. 01 – ${esc(val('nama'))}</title>
+<style>body{font-family:Calibri,Arial,sans-serif;font-size:11.5pt;line-height:1.35}h1{font-size:18pt;color:#237a5e;margin:0;text-align:center}.sub{text-align:center;margin:2pt 0 10pt}h2{font-size:14pt;color:#fff;background:#237a5e;padding:3pt 8pt;margin:16pt 0 4pt}h3{font-size:12pt;color:#237a5e;margin:10pt 0 3pt}p{margin:3pt 0}table{border-collapse:collapse;width:100%;margin:3pt 0}th,td{border:1px solid #7a9a8c;padding:4pt;vertical-align:top}th{background:#d7efb8;text-align:left}.k{font-weight:bold;color:#237a5e}.g{background:#eef1f0;color:#444}.c{text-align:center}.ans{border:1px solid #7a9a8c;padding:5pt;min-height:30pt}</style></head><body>
+<h1>LKM. 01 Detektif Kesehatan Lingkungan</h1><p class="sub">Subbab 1 – Detektif Kesehatan Lingkungan · ECO-EXPLORE IPA Kelas IX</p>
+<table><tr><th>Nama</th><td>${esc(val('nama'))}</td><th>Kelas</th><td>${esc(val('kelas'))}</td></tr><tr><th>Kelompok</th><td>${esc(val('kelompok'))}</td><th>Tanggal</th><td>${esc(val('tanggal'))}</td></tr></table>
+<h2>1. Reading</h2><h3>Tabel 1.1 Analisis stimulus</h3><table><tr><th>Komponen</th><th>Pertanyaan Penuntun</th><th>Hasil analisis</th></tr>${row3('Masalah','Apa kondisi yang perlu diperbaiki?','t11a')}${row3('Penyebab','Aktivitas apa yang mungkin memicu masalah?','t11b')}${row3('Bukti','Data apa yang belum tersedia?','t11c')}</table>
+<h2>2. Connecting</h2><h3>Tabel 2.1</h3><table><tr><th>Fenomena</th><th>Pertanyaan Penuntun</th><th>Hasil analisis</th></tr>${row3('Genangan','Bagaimana hubungan air dan habitat nyamuk?','t21a')}${row3('Sampah','Bagaimana sampah menghambat aliran air?','t21b')}${row3('Sanitasi','Bagaimana kontak dengan sumber pencemar dapat terjadi?','t21c')}</table><h3>Prediksi kelompok dan alasannya</h3><div class="ans">${A('pred')}</div>
+<h2>3. Observing</h2><h3>Tabel 3.1 Hasil Pengamatan</h3><p>Skor: 1 = buruk, 2 = cukup, 3 = baik, N/A = tidak relevan</p><table><tr><th>Lokasi</th>${IND.map(x=>`<th>${x}</th>`).join('')}<th>Rata-rata</th><th>Bukti konkret</th></tr>${t31}</table><p><b>Sumber data / waktu pengamatan:</b> ${A('sumber')}</p>
+<h2>4. Discussing</h2><p><b>1. Lokasi mana yang memiliki skor terendah? Sertakan bukti.</b></p><div class="ans">${A('d1')}</div><p><b>2. Apa keterbatasan audit visual untuk menilai risiko kesehatan?</b></p><div class="ans">${A('d2')}</div>
+<h3>Tabel 4.1 Perbandingan alternatif solusi</h3><table><tr><th>Solusi</th>${DIM.map(x=>`<th>${x}</th>`).join('')}</tr>${t41}</table><h3>Solusi prioritas dan alasan berbasis bukti</h3><div class="ans">${A('prior')}</div>
+<h3>Catatan diskusi kelompok</h3><table><tr><th>Masukan teman</th><th>Tanggapan / perubahan</th></tr>${cat}</table>
+<h2>5. Evaluating</h2><h3>Tabel 5.1 Penilaian mandiri</h3><p>Y = ya, S = sebagian, B = belum</p><table><tr><th>Aspek</th><th>Pertanyaan reflektif</th><th>Y/S/B</th></tr>${t51}</table>
+<h3>Tabel 5.2 Rencana perbaikan</h3><table><tr><th>Kekurangan</th><th>Rencana Perbaikan</th></tr>${t52}</table>
+<h3>Solusi setelah revisi, waktu dan indikator keberhasilan</h3><div class="ans">${A('revisi')}</div>
+<p style="margin-top:10pt"><b>Produk akhir:</b> Peta kondisi lingkungan dan rencana perbaikan prioritas.</p>
+</body></html>`;
+}
+function fileName(){return('LKM01_'+(val('nama')||'Murid')+'_'+(val('kelompok')?'Kel'+val('kelompok'):'')+'_'+val('kelas')).replace(/[^\p{L}\p{N}_ -]/gu,'').replace(/\s+/g,'_').replace(/_+/g,'_').replace(/_$/,'')}
+/* Export offline: use the original report content, including current answers and calculations. */
+const exportText = el => {
+  const walk = n => n.nodeType===3?n.nodeValue:n.nodeName==='BR'?'\n':Array.from(n.childNodes,walk).join('');
+  return walk(el).replace(/\u00a0/g,' ').trim();
+};
+function exportBlocks(){
+  const doc=new DOMParser().parseFromString(buildDoc(),'text/html');
+  return Array.from(doc.body.children).map(el=>{
+    if(el.tagName==='TABLE'){
+      return {type:'table',rows:Array.from(el.rows,row=>Array.from(row.cells,cell=>({
+        text:exportText(cell),head:cell.tagName==='TH',bold:cell.classList.contains('k')||!!cell.querySelector('b'),
+        center:cell.classList.contains('c')
+      })))};
+    }
+    return {type:el.tagName.toLowerCase(),text:exportText(el),sub:el.classList.contains('sub'),ans:el.classList.contains('ans'),bold:!!el.querySelector('b')};
+  });
+}
+function colWidths(rows,total){
+  const n=Math.max(...rows.map(r=>r.length));
+  let weights=Array(n).fill(1);
+  if(n===7)weights=[1.05,.92,.78,.89,.85,.72,2.1];
+  else if(n===5)weights=[1.4,.8,.95,1,1];
+  else if(n===4 && rows[0][0].text==='Nama')weights=[.74,1.55,.74,1.55];
+  else if(n===4)weights=[1,1.35,1.35,1.35];
+  else if(n===3 && rows[0][0].text==='Aspek')weights=[1.0,3.1,.65];
+  else if(n===3)weights=[1,1.9,2.15];
+  const sum=weights.reduce((a,b)=>a+b,0);
+  return weights.map(v=>v*total/sum);
+}
+/* Real OOXML document, packaged as an uncompressed ZIP. */
+const utf8=new TextEncoder();
+const xml=s=>String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+function zipStore(entries){
+  const parts=[],central=[];let offset=0;
+  const crt=new Uint32Array(256);for(let i=0;i<256;i++){let c=i;for(let j=0;j<8;j++)c=c&1?0xedb88320^(c>>>1):c>>>1;crt[i]=c>>>0}
+  const pack=(length,fn)=>{const a=new Uint8Array(length);fn(new DataView(a.buffer));return a};
+  for(const [name,str] of entries){
+    const n=utf8.encode(name),v=utf8.encode(str);let crc=0xffffffff;for(const b of v)crc=crt[(crc^b)&255]^(crc>>>8);crc=(crc^0xffffffff)>>>0;
+    const l=pack(30,d=>{d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,0x800,true);d.setUint32(14,crc,true);d.setUint32(18,v.length,true);d.setUint32(22,v.length,true);d.setUint16(26,n.length,true)});
+    const c=pack(46,d=>{d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint32(16,crc,true);d.setUint32(20,v.length,true);d.setUint32(24,v.length,true);d.setUint16(28,n.length,true);d.setUint32(42,offset,true)});
+    parts.push(l,n,v);central.push(c,n);offset+=l.length+n.length+v.length;
+  }
+  const size=central.reduce((a,b)=>a+b.length,0);
+  const end=pack(22,d=>{d.setUint32(0,0x06054b50,true);d.setUint16(8,entries.length,true);d.setUint16(10,entries.length,true);d.setUint32(12,size,true);d.setUint32(16,offset,true)});
+  return new Blob([...parts,...central,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function makeDocx(blocks){
+  const ns='http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+  const para=(str,opt={})=>{
+    const size=opt.size||22,col=opt.color||'25342F',align=opt.align||'left';
+    const lines=String(str).split(/\r?\n/);
+    const rp='<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="'+size+'"/><w:szCs w:val="'+size+'"/><w:color w:val="'+col+'"/>'+(opt.bold?'<w:b/>':'')+'</w:rPr>';
+    const runs=lines.map((line,i)=>(i?'<w:r><w:br/></w:r>':'')+'<w:r>'+rp+'<w:t xml:space="preserve">'+xml(line)+'</w:t></w:r>').join('');
+    return '<w:p><w:pPr>'+(opt.keep?'<w:keepNext/>':'')+'<w:spacing w:before="'+(opt.before||0)+'" w:after="'+(opt.after??70)+'" w:line="250" w:lineRule="auto"/><w:jc w:val="'+align+'"/></w:pPr>'+runs+'</w:p>';
+  };
+  const table=rows=>{
+    const widths=colWidths(rows,10000).map(Math.round);
+    const borders=['top','left','bottom','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="single" w:sz="4" w:color="9AB5A6"/>').join('');
+    return '<w:tbl><w:tblPr><w:tblW w:w="10000" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>'+borders+'</w:tblBorders><w:tblCellMar><w:top w:w="75" w:type="dxa"/><w:left w:w="85" w:type="dxa"/><w:bottom w:w="75" w:type="dxa"/><w:right w:w="85" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+widths.map(w=>'<w:gridCol w:w="'+w+'"/>').join('')+'</w:tblGrid>'+rows.map((row,ri)=>'<w:tr>'+(ri===0&&row.every(c=>c.head)?'<w:trPr><w:tblHeader/></w:trPr>':'')+row.map((c,i)=>'<w:tc><w:tcPr><w:tcW w:w="'+widths[i]+'" w:type="dxa"/><w:vAlign w:val="top"/>'+(c.head?'<w:shd w:fill="D7EFD6"/>':'')+'</w:tcPr>'+para(c.text||' ',{size:20,bold:c.head||c.bold,align:c.center?'center':'left',after:0,color:c.head?'20533B':'25342F'})+'</w:tc>').join('')+'</w:tr>').join('')+'</w:tbl>'+para('',{after:35,size:10});
+  };
+  const body=blocks.map(b=>{
+    if(b.type==='table')return table(b.rows);
+    if(b.type==='h1')return para(b.text,{size:34,bold:true,color:'237A5E',align:'center',keep:true});
+    if(b.type==='h2')return para(b.text,{size:28,bold:true,color:'237A5E',before:220,keep:true});
+    if(b.type==='h3')return para(b.text,{size:24,bold:true,color:'237A5E',before:120,keep:true});
+    return para(b.text||' ',{bold:b.bold,align:b.sub?'center':'left',color:b.sub?'527066':'25342F'});
+  }).join('');
+  const head='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const rel='http://schemas.openxmlformats.org/package/2006/relationships';
+  return zipStore([
+    ['[Content_Types].xml',head+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+    ['_rels/.rels',head+'<Relationships xmlns="'+rel+'"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/document.xml',head+'<w:document xmlns:w="'+ns+'"><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="950" w:right="950" w:bottom="950" w:left="950" w:header="400" w:footer="400" w:gutter="0"/></w:sectPr></w:body></w:document>']
+  ]);
+}
+/* A4 PDF, generated directly from the filled report. Canvas preserves Unicode and wraps answers. */
+function makePdf(blocks){
+  const W=595.28,H=841.89,M=38,R=W-2*M,B=H-43,S=2;
+  let canvas,ctx,y;const pages=[];
+  const font=(size,bold)=>{ctx.font=(bold?'bold ':'')+size+'px Arial, sans-serif';ctx.textBaseline='top'};
+  const line=(str,x,yy,size,bold,color,align='left')=>{font(size,bold);ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(str,x,yy);ctx.textAlign='left'};
+  function finish(){
+    line('Halaman '+(pages.length+1),W/2,H-26,9,false,'#62716a','center');
+    const data=atob(canvas.toDataURL('image/jpeg',.92).split(',')[1]);
+    const bytes=new Uint8Array(data.length);for(let i=0;i<data.length;i++)bytes[i]=data.charCodeAt(i);
+    pages.push({bytes,w:canvas.width,h:canvas.height});
+  }
+  function page(){if(canvas)finish();canvas=document.createElement('canvas');canvas.width=Math.round(W*S);canvas.height=Math.round(H*S);ctx=canvas.getContext('2d');ctx.scale(S,S);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);y=M}
+  function wrap(str,width,size,bold){
+    font(size,bold);const out=[];
+    for(const paragraph of String(str??'').split(/\r?\n/)){
+      if(!paragraph){out.push('');continue}let curr='';
+      for(const word of paragraph.split(/\s+/)){
+        const next=curr?curr+' '+word:word;
+        if(ctx.measureText(next).width<=width){curr=next;continue}
+        if(curr){out.push(curr);curr=''}
+        for(const ch of word){if(curr&&ctx.measureText(curr+ch).width>width){out.push(curr);curr=''}curr+=ch}
+      }
+      out.push(curr);
+    }
+    return out.length?out:[''];
+  }
+  function paragraph(b){
+    const heading=/^h[123]$/.test(b.type),title=b.type==='h1',section=b.type==='h2',subhead=b.type==='h3';
+    const size=title?18:section?14:subhead?12:10.5,bold=heading||b.bold,lh=size*1.4;
+    const pad=b.ans?5:0,lines=wrap(b.text||' ',R-pad*2,size,bold);
+    const before=title?0:heading?8:2;
+    if(heading&&y+before+lh*lines.length+30>B)page();
+    y+=before;let idx=0;
+    while(idx<lines.length){
+      const max=Math.floor((B-y-pad*2)/lh);
+      if(max<1){page();continue}
+      const chunk=lines.slice(idx,idx+max),height=chunk.length*lh+pad*2;
+      if(b.ans){ctx.strokeStyle='#98b0a4';ctx.lineWidth=.5;ctx.strokeRect(M,y,R,height)}
+      for(let i=0;i<chunk.length;i++)line(chunk[i],(title||b.sub)?W/2:M+pad,y+pad+i*lh,size,bold,heading?'#237a5e':'#25342f',(title||b.sub)?'center':'left');
+      y+=height;idx+=chunk.length;if(idx<lines.length)page();
+    }
+    y+=heading?4:5;
+  }
+  function table(rows){
+    const ws=colWidths(rows,R),size=9.3,lh=12.4,pad=4;
+    const data=rows.map(row=>row.map((c,i)=>({...c,lines:wrap(c.text,ws[i]-2*pad,size,c.head||c.bold)})));
+    const header=data[0].every(c=>c.head)?data[0]:null;
+    function rowHeight(r){return Math.max(...r.map(c=>c.lines.length))*lh+pad*2}
+    function drawSlice(r,start,count){
+      const h=count*lh+pad*2;let x=M;
+      r.forEach((c,i)=>{
+        if(c.head){ctx.fillStyle='#d7efd6';ctx.fillRect(x,y,ws[i],h)}
+        ctx.strokeStyle='#91ad9f';ctx.lineWidth=.55;ctx.strokeRect(x,y,ws[i],h);
+        c.lines.slice(start,start+count).forEach((s,j)=>line(s,c.center?x+ws[i]/2:x+pad,y+pad+j*lh,size,c.head||c.bold,c.head?'#20533b':'#25342f',c.center?'center':'left'));
+        x+=ws[i];
+      });y+=h;
+    }
+    function newTablePage(repeat){page();if(repeat&&header&&rowHeight(header)<(B-M)/3)drawSlice(header,0,Math.max(...header.map(c=>c.lines.length)))}
+    data.forEach((r,ri)=>{
+      const n=Math.max(...r.map(c=>c.lines.length)),height=rowHeight(r);
+      if(height<=B-M-30&&y+height>B)newTablePage(ri>0);
+      let start=0;
+      while(start<n){
+        let count=Math.floor((B-y-pad*2)/lh);
+        if(count<1){newTablePage(ri>0);count=Math.floor((B-y-pad*2)/lh)}
+        count=Math.min(count,n-start);drawSlice(r,start,count);start+=count;
+        if(start<n)newTablePage(ri>0);
+      }
+    });y+=7;
+  }
+  page();blocks.forEach(b=>b.type==='table'?table(b.rows):paragraph(b));finish();
+  const parts=[];let pos=0;const offsets=[0];
+  const add=v=>{const a=typeof v==='string'?utf8.encode(v):v;parts.push(a);pos+=a.length};
+  const obj=(id,body)=>{offsets[id]=pos;add(id+' 0 obj\n');for(const b of body)add(b);add('\nendobj\n')};
+  add('%PDF-1.4\n');
+  obj(1,['<< /Type /Catalog /Pages 2 0 R >>']);
+  obj(2,['<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(3+i*3)+' 0 R').join(' ')+'] >>']);
+  pages.forEach((p,i)=>{
+    const id=3+i*3,im=id+1,co=id+2;
+    obj(id,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+W+' '+H+'] /Resources << /XObject << /Im0 '+im+' 0 R >> >> /Contents '+co+' 0 R >>']);
+    obj(im,['<< /Type /XObject /Subtype /Image /Width '+p.w+' /Height '+p.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.bytes.length+' >>\nstream\n',p.bytes,'\nendstream']);
+    const content='q\n'+W+' 0 0 '+H+' 0 0 cm\n/Im0 Do\nQ\n';
+    obj(co,['<< /Length '+utf8.encode(content).length+' >>\nstream\n'+content+'endstream']);
+  });
+  const xref=pos;add('xref\n0 '+offsets.length+'\n0000000000 65535 f \n');
+  for(let i=1;i<offsets.length;i++)add(String(offsets[i]).padStart(10,'0')+' 00000 n \n');
+  add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(parts,{type:'application/pdf'});
+}
+const downloadUrls={};
+function exportAnswer(ext){
+  if(!val('nama')||!val('kelompok')){
+    $('msg').textContent='Isi nama dan kelompok dahulu di bagian atas.';
+    (val('nama')?$('kelompok'):$('nama')).focus();return;
+  }
+  try{
+    save();
+    const blocks=exportBlocks();
+    const blob=ext==='pdf'?makePdf(blocks):makeDocx(blocks);
+    if(downloadUrls[ext])URL.revokeObjectURL(downloadUrls[ext]);
+    const url=URL.createObjectURL(blob);downloadUrls[ext]=url;
+    const a=$('link_'+ext);
+    a.href=url;a.download=fileName()+'.'+ext;a.hidden=false;
+    a.textContent='Klik di sini jika '+ext.toUpperCase()+' belum terunduh';
+    $('msg').textContent='File '+a.download+' siap. Jika unduhan tidak dimulai, gunakan tautan cadangan di bawah ini.';
+    a.click();
+  }catch(err){
+    console.error('Ekspor LKM:',err);
+    $('msg').textContent='Pembuatan file gagal. Buka LKM langsung di Chrome atau Edge dan coba kembali. Jawaban tidak dihapus.';
+  }
+}
+$('dlDoc').addEventListener('click',()=>exportAnswer('docx'));
+$('dlPdf').addEventListener('click',()=>exportAnswer('pdf'));
+/* A changed or cleared answer invalidates an older download link. */
+function clearExportLinks(){
+  for(const ext of ['pdf','docx']){
+    if(downloadUrls[ext]){URL.revokeObjectURL(downloadUrls[ext]);delete downloadUrls[ext]}
+    const el=$('link_'+ext);el.removeAttribute('href');el.hidden=true;
+  }
+}
+document.addEventListener('input',e=>{if(e.target.matches('[data-q]'))clearExportLinks()});
+document.addEventListener('change',e=>{if(e.target.matches('[data-q]'))clearExportLinks()});
+$('yes').addEventListener('click',clearExportLinks);
+
+$('reset').addEventListener('click',()=>{$('dlg').hidden=false;$('no').focus()});
+$('no').addEventListener('click',()=>$('dlg').hidden=true);
+$('yes').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(_){}fields().forEach(f=>{if(f.type==='radio')f.checked=false;else f.value=''});$('dlg').hidden=true;update();$('msg').textContent='Semua jawaban sudah dikosongkan.'});
+}
+</script>
+</body>
+</html>
